@@ -182,6 +182,8 @@ function(by_package)
     set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY ON)
     # package only our component of this build tree.
     set(CPACK_INSTALL_CMAKE_PROJECTS "${CMAKE_BINARY_DIR};${PROJECT_NAME};${_by_component};/")
+    # keep CPack's staging directory in the build tree, whichever directory cpack runs from.
+    set(CPACK_PACKAGE_DIRECTORY "${CMAKE_BINARY_DIR}")
     set(CPACK_OUTPUT_FILE_PREFIX "${CMAKE_BINARY_DIR}/package")
     include(CPack)
 
