@@ -128,6 +128,9 @@ function(by_package)
         # the rpath is replaced, not appended: an absolute one such as /usr/local/lib
         # could load another installed copy instead of the packaged one.
         # this changes the installed copies only; binaries in bin/ keep their build rpath.
+        # link directories outside the build tree, such as bin/, are not added either:
+        # they are paths of the build machine.
+        set_property(TARGET ${_by_target} PROPERTY INSTALL_RPATH_USE_LINK_PATH FALSE)
         if(APPLE)
             set_property(TARGET ${_by_target} PROPERTY INSTALL_RPATH "@loader_path")
         elseif(UNIX)
