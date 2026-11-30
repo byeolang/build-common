@@ -147,7 +147,7 @@ jobs:
       run: |
         export C=clang CXX=clang++
         cmake -S ${{ github.workspace }}/build -B ${{ github.workspace }}/out/build -DCMAKE_BUILD_TYPE=Release
-        cmake --build ${{ github.workspace }}/out/build --parallel
+        cmake --build ${{ github.workspace }}/out/build --parallel "$(nproc)"
 
     - name: test
       if: inputs.test-command != ''
@@ -230,7 +230,7 @@ jobs:
         export PATH="$PATH:/usr/local/opt/flex/bin:/usr/local/opt/bison/bin"
         export C=clang CXX=clang++
         cmake -S ${{ github.workspace }}/build -B ${{ github.workspace }}/out/build -DCMAKE_BUILD_TYPE=Release
-        cmake --build ${{ github.workspace }}/out/build --parallel
+        cmake --build ${{ github.workspace }}/out/build --parallel "$(sysctl -n hw.ncpu)"
 
     - name: test
       if: inputs.test-command != ''
