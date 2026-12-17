@@ -92,8 +92,16 @@ jobs:
         fi
 
   build-on-linux:
-    name: build on linux
-    runs-on: ubuntu-22.04
+    name: build on linux (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-22.04
+          - arch: arm64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
     - name: checkout repository codes
       uses: actions/checkout@v4
@@ -102,9 +110,9 @@ jobs:
       uses: actions/cache@v4
       with:
         path: /var/cache/apt/archives
-        key: ${{ runner.os }}-apt-build-${{ hashFiles('/etc/apt/sources.list.d/**') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-apt-build-${{ hashFiles('/etc/apt/sources.list.d/**') }}
         restore-keys: |
-          ${{ runner.os }}-apt-build-
+          ${{ runner.os }}-${{ runner.arch }}-apt-build-
 
     - name: install native dependencies
       run: |
@@ -121,7 +129,7 @@ jobs:
           /usr/local/lib/liby.a
           /usr/local/share/bison
           /usr/local/share/man/man1/bison.1
-        key: ${{ runner.os }}-bison-binary-3.8.2
+        key: ${{ runner.os }}-${{ runner.arch }}-bison-binary-3.8.2
 
     - name: install Flex and Bison
       if: inputs.flex-bison

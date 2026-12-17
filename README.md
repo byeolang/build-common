@@ -125,8 +125,8 @@ such as `.deb` are not made here; they use `ubuntu` instead of `linux` in their 
 ## Shared CI workflow
 `.github/workflows/build.yml` is a reusable workflow. It runs only when another
 repository calls it, so build-common itself has no CI. It checks formatting, then
-builds and tests on Linux, macOS and Windows. With `package: true`, it also runs
-CPack and uploads each package as an artifact named after the zip file.
+builds and tests on Linux (x64 and arm64), macOS and Windows. With `package: true`,
+it also runs CPack and uploads each package as an artifact named after the zip file.
 
 ```yaml
 jobs:
