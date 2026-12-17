@@ -2,11 +2,14 @@ message("┏━━━━━━━━━━━━━━━━━━━━━━�
 message("┃ 📦 setting packaging commands ┃")
 message("┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛")
 
-# _by_package_platform returns the `<os>-<arch>` part of a package name.
-# Library packages use `linux`, not `ubuntu`: `ubuntu` is for installers such as `.deb`.
-function(_by_package_platform OUT_PLATFORM)
+# by_get_platform returns the os and the cpu of this build in the words package names use:
+# `linux`, `macos` or `win`, and `x64` or `arm64`. WebAssembly builds give `wasm` and an
+# empty cpu. Library packages use `linux`, not `ubuntu`: `ubuntu` is for installers such
+# as `.deb`.
+function(by_get_platform OUT_OS OUT_ARCH)
     if(EMSCRIPTEN)
-        set(${OUT_PLATFORM} "wasm" PARENT_SCOPE)
+        set(${OUT_OS} "wasm" PARENT_SCOPE)
+        set(${OUT_ARCH} "" PARENT_SCOPE)
         return()
     endif()
 
@@ -27,6 +30,17 @@ function(_by_package_platform OUT_PLATFORM)
         set(_by_arch "arm64")
     endif()
 
+    set(${OUT_OS} "${_by_os}" PARENT_SCOPE)
+    set(${OUT_ARCH} "${_by_arch}" PARENT_SCOPE)
+endfunction()
+
+# _by_package_platform returns the `<os>-<arch>` part of a package name.
+function(_by_package_platform OUT_PLATFORM)
+    by_get_platform(_by_os _by_arch)
+    if(_by_arch STREQUAL "")
+        set(${OUT_PLATFORM} "${_by_os}" PARENT_SCOPE)
+        return()
+    endif()
     set(${OUT_PLATFORM} "${_by_os}-${_by_arch}" PARENT_SCOPE)
 endfunction()
 

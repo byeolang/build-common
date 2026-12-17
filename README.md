@@ -116,8 +116,9 @@ Supported arguments:
 - `PORTABLE`: appends `-portable` to the name. Use it for standalone builds.
 
 `<os>` is `linux`, `macos` or `win`, and `<arch>` is `x64` or `arm64`. WebAssembly
-builds are named `<NAME>-wasm`. Installers such as `.deb` are not made here; they
-use `ubuntu` instead of `linux` in their names.
+builds are named `<NAME>-wasm`. `by_get_platform(<os var> <arch var>)` gives the same
+words, for a project that names more than its package after the platform. Installers
+such as `.deb` are not made here; they use `ubuntu` instead of `linux` in their names.
 
 ## Shared CI workflow
 `.github/workflows/build.yml` is a reusable workflow. It runs only when another
