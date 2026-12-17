@@ -69,6 +69,9 @@ endfunction()
 #
 # Optional arguments:
 # - `NAME`: package base name. Defaults to `PROJECT_NAME`.
+# - `FILE_NAME`: the whole name of the zip and of its top folder, without `.zip`, in
+#   place of `<NAME>-<os>-<arch>`. Use it when the name has to follow another format,
+#   such as byeol's toolchain names. Not with `PORTABLE`.
 # - `HEADER_DIRS`: directories whose `*.hpp`, `*.h` and `*.inl` files are shipped under
 #   `include/`. The directory itself is not part of the path: `module/indep/def.hpp`
 #   in `HEADER_DIRS module` becomes `include/indep/def.hpp`.
@@ -83,7 +86,7 @@ endfunction()
 # fetched by another repository. The including repository packages it instead.
 function(by_package)
     set(options PORTABLE)
-    set(oneValueArgs NAME)
+    set(oneValueArgs NAME FILE_NAME)
     set(multiValueArgs TARGETS HEADER_DIRS HEADER_EXCLUDES DIRECTORIES FILES DOCS)
     cmake_parse_arguments(ARG "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
 
@@ -184,10 +187,17 @@ function(by_package)
         install(FILES ${ARG_FILES} ${ARG_DOCS} DESTINATION . COMPONENT ${_by_component})
     endif()
 
-    _by_package_platform(_by_platform)
-    set(_by_file_name "${ARG_NAME}-${_by_platform}")
-    if(ARG_PORTABLE)
-        string(APPEND _by_file_name "-portable")
+    if(ARG_FILE_NAME)
+        if(ARG_PORTABLE)
+            message(FATAL_ERROR "by_package: FILE_NAME already is the whole name; drop PORTABLE")
+        endif()
+        set(_by_file_name "${ARG_FILE_NAME}")
+    else()
+        _by_package_platform(_by_platform)
+        set(_by_file_name "${ARG_NAME}-${_by_platform}")
+        if(ARG_PORTABLE)
+            string(APPEND _by_file_name "-portable")
+        endif()
     endif()
 
     set(CPACK_GENERATOR ZIP)

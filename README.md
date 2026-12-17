@@ -108,6 +108,8 @@ Supported arguments:
 - `TARGETS`: targets to ship. List dependency targets too (for example `indep` in
   stela), so that the package works on its own.
 - `NAME`: package base name. Default: `PROJECT_NAME`.
+- `FILE_NAME`: the whole name of the zip and of its top folder, without `.zip`,
+  replacing `<NAME>-<os>-<arch>`. Not with `PORTABLE`.
 - `HEADER_DIRS`: header roots. The root itself is not part of the path:
   `module/indep/def.hpp` in `HEADER_DIRS module` becomes `include/indep/def.hpp`.
 - `HEADER_EXCLUDES`: directory names skipped in `HEADER_DIRS`. Default: `test`.
